@@ -1,0 +1,18 @@
+# Local LLM Wiki runtime & secrets
+.llm-wiki/index.db
+.llm-wiki/index.db-journal
+.llm-wiki/index.db-wal
+.llm-wiki/index.db-shm
+.llm-wiki/.env
+.llm-wiki/__pycache__/
+*.pyc
+
+# Obsidian machine-local workspace state (keep app.json / graph.json / core-plugins.json)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

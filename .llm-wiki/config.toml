@@ -1,0 +1,90 @@
+# ==============================================================================
+# Local LLM Wiki + Obsidian 统一配置文件
+# ==============================================================================
+# 说明：
+# 1. 默认开箱即用：embedding.provider = "local"（零外部依赖，完全离线可用）
+# 2. 如需更强的语义检索或独立 CLI 问答，可随时切换为 ollama / openai / gemini / anthropic
+# 3. 敏感密钥请放在同目录下的 .env 文件中（参考 .env.example），不要直接写入此文件
+
+[vault]
+raw_dir = "raw"
+wiki_dir = "wiki"
+index_file = "wiki/index.md"
+log_file = "wiki/log.md"
+ignore_dirs = [".obsidian", ".llm-wiki", ".agents", ".git", "attachments", "templates"]
+
+[indexing]
+db_path = ".llm-wiki/index.db"
+chunk_max_chars = 900
+chunk_overlap_chars = 120
+# 混合检索权重（Reciprocal Rank Fusion）
+fts_weight = 0.55
+vector_weight = 0.45
+rrf_k = 60
+# 当 --scope all 时，优先轻微提升已编译 wiki/ 内容的权重
+wiki_boost = 1.15
+
+[embedding]
+# 可选值: "local" | "ollama" | "openai" | "gemini"
+# - local  : 内置离线特征哈希向量（零依赖，开箱即用，配合 FTS5 中文分词）
+# - ollama : 本地 Ollama 模型（推荐: bge-m3 / nomic-embed-text / qwen3-embedding）
+# - openai : OpenAI 及所有兼容接口（DeepSeek / 硅基流动 SiliconFlow / OpenRouter / LM Studio / vLLM）
+# - gemini : Google Gemini Embedding API（推荐: text-embedding-004 / gemini-embedding-001）
+provider = "local"
+# 如果远程 Embedding 服务不可用，是否自动回退到 local 模式以保证索引不中断
+fallback_to_local = true
+
+[embedding.local]
+dimensions = 256
+
+[embedding.ollama]
+base_url = "http://localhost:11434"
+model = "bge-m3"
+timeout = 60
+
+[embedding.openai]
+base_url = "https://api.openai.com/v1"
+model = "text-embedding-3-small"
+api_key_env = "OPENAI_API_KEY"
+timeout = 60
+
+[embedding.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+model = "text-embedding-004"
+api_key_env = "GEMINI_API_KEY"
+timeout = 60
+
+[llm]
+# 用于 `wiki.ps1 ask "问题"` 独立命令行问答时的模型配置
+# （日常通过 Antigravity / Claude Code 等 AI Agent 维护 Wiki 时，由 Agent 自身模型直接驱动）
+# 可选值: "ollama" | "openai" | "gemini" | "anthropic"
+provider = "ollama"
+temperature = 0.2
+max_tokens = 2048
+
+[llm.ollama]
+base_url = "http://localhost:11434"
+model = "qwen2.5:14b"
+timeout = 120
+
+[llm.openai]
+# 可改成任意 OpenAI 兼容地址，例如：
+# - DeepSeek:    https://api.deepseek.com/v1   (model = "deepseek-chat")
+# - SiliconFlow: https://api.siliconflow.cn/v1
+# - LM Studio:   http://localhost:1234/v1
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+timeout = 120
+
+[llm.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+model = "gemini-2.5-flash"
+api_key_env = "GEMINI_API_KEY"
+timeout = 120
+
+[llm.anthropic]
+base_url = "https://api.anthropic.com/v1"
+model = "claude-sonnet-4-20250514"
+api_key_env = "ANTHROPIC_API_KEY"
+timeout = 120
