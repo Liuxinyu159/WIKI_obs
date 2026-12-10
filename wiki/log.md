@@ -2,6 +2,18 @@
 
 > 按时间倒序记录每一次资料摄入（ingest）、问答沉淀（query）与健康巡检（lint）。
 
+## [2026-12-10] capture & ingest | 沉淀 Java 单源/多源 BFS 模板与刷题语法避坑
+
+- **来源**：
+  - [[raw/antigravity/2026-12-10-1053-DESKTOP-4VF7GT4-Java-单源BFS与多源BFS-解题思路模板与高频陷阱]]
+  - [[raw/antigravity/2026-12-10-1053-DESKTOP-4VF7GT4-Java刷题语法避坑-String增强for与List遍历删除]]
+- **新建页面**：
+  - [[广度优先搜索]]（`wiki/concepts/广度优先搜索.md`）
+  - [[Java刷题常见语法陷阱]]（`wiki/concepts/Java刷题常见语法陷阱.md`）
+- **更新页面**：
+  - [[算法与数据结构]]（`wiki/topics/算法与数据结构.md`）
+- **摘要**：整理 Java 版单源 BFS、多源 BFS 与多次单源 BFS 模板及 6 大高频陷阱，并汇总 `for (char ch : str)` 编译报错与 `List` 遍历删除元素的报错原因及 5 种安全写法。
+
 ## [2026-12-09] capture & ingest | 沉淀二分查找 `l < r` 两种取整与边界更新知识点
 
 - **来源**：[[raw/antigravity/2026-12-09-1154-DESKTOP-4VF7GT4-二分查找-l-r-的两种取整与边界更新方式]]
