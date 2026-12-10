@@ -2,6 +2,15 @@
 
 > 按时间倒序记录每一次资料摄入（ingest）、问答沉淀（query）与健康巡检（lint）。
 
+## [2026-12-10] capture & ingest | 沉淀 SDK 原理、内联 SDK、iframe 协作与工程避坑指南
+
+- **来源**：
+  - [[raw/antigravity/2026-12-10-1748-DESKTOP-4VF7GT4-SDK在开发项目中的核心原理与常见使用点]]
+- **新建页面**：
+  - [[前端与软件工程架构]]（`wiki/topics/前端与软件工程架构.md`）
+  - [[SDK 原理与工程实践]]（`wiki/concepts/SDK 原理与工程实践.md`）
+- **摘要**：系统梳理广义 SDK 与 Web 前端 SDK 的定位区别、前端常规 SDK 与平台内联 SDK（Snippet 队列 / Bridge 通信桥）的运行逻辑、SDK 与 `iframe` 嵌入的协作模式、6 大适用场景与 3 类反例，以及使用方/开发方双视角的工程避坑清单。
+
 ## [2026-12-10] capture & ingest | 沉淀 Java 单源/多源 BFS 模板与刷题语法避坑
 
 - **来源**：
